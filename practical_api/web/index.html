@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Practical AI API Explorer</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Practical AI API</p>
+          <h1>Explore AI Methods As Real Systems</h1>
+          <p class="hero-copy">
+            Browse every field, switch between focused endpoints and mixed stacks, run example payloads, save scenario packs, and compare results like a practical AI lab.
+          </p>
+        </div>
+        <div class="hero-stats" id="hero-stats">
+          <div class="stat-card">
+            <span class="stat-label">Routes</span>
+            <strong id="route-count">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Methods</span>
+            <strong id="method-count">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Mode</span>
+            <strong>Study Console</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <aside class="sidebar panel">
+          <div class="sidebar-top">
+            <label class="search-wrap">
+              <span>Search</span>
+              <input id="route-search" type="search" placeholder="Filter routes, fields, methods" />
+            </label>
+          </div>
+
+          <div class="sidebar-section">
+            <div class="section-title">Route Type</div>
+            <div id="route-mode-list" class="chip-list"></div>
+          </div>
+
+          <div class="sidebar-section">
+            <div class="section-title">Fields</div>
+            <div id="category-list" class="chip-list"></div>
+          </div>
+
+          <div class="sidebar-section">
+            <div class="section-title">Routes</div>
+            <div id="route-list" class="route-list"></div>
+          </div>
+        </aside>
+
+        <section class="workspace">
+          <div class="panel dashboard-panel">
+            <div class="dashboard-head">
+              <div>
+                <p class="detail-label">Field Dashboard</p>
+                <h2 id="dashboard-title">All Fields</h2>
+                <p id="dashboard-description" class="detail-description">
+                  High-level view of the currently filtered field and route type selection.
+                </p>
+              </div>
+            </div>
+            <div id="dashboard-stats" class="dashboard-stats"></div>
+            <div class="dashboard-lower">
+              <div class="dashboard-card">
+                <div class="section-title">Top Methods In Filter</div>
+                <div id="dashboard-methods" class="method-chart"></div>
+              </div>
+              <div class="dashboard-card">
+                <div class="section-title">Sample Routes</div>
+                <div id="dashboard-routes" class="dashboard-route-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel detail-panel">
+            <div class="detail-head">
+              <div>
+                <p class="detail-label" id="route-category">Select a route</p>
+                <h2 id="route-path">No route selected</h2>
+                <p id="route-description" class="detail-description">Choose any endpoint from the left panel to inspect and run it.</p>
+              </div>
+              <div class="method-badges" id="route-methods"></div>
+            </div>
+
+            <div class="detail-grid">
+              <div class="meta-card">
+                <span class="meta-label">HTTP Method</span>
+                <strong id="route-http-method">-</strong>
+              </div>
+              <div class="meta-card">
+                <span class="meta-label">Route Type</span>
+                <strong id="route-kind">-</strong>
+              </div>
+              <div class="meta-card">
+                <span class="meta-label">cURL</span>
+                <button id="copy-curl" class="ghost-button" type="button">Copy</button>
+              </div>
+            </div>
+
+            <div class="editor-header">
+              <h3>Payload</h3>
+              <div class="editor-actions">
+                <button id="use-example" class="ghost-button" type="button">Use Example</button>
+                <button id="reset-payload" class="ghost-button" type="button">Reset</button>
+                <button id="run-route" class="primary-button" type="button">Run Endpoint</button>
+              </div>
+            </div>
+            <textarea id="payload-editor" spellcheck="false">{}</textarea>
+
+            <div class="scenario-panel">
+              <div class="scenario-head">
+                <h3>Scenario Library</h3>
+                <div class="scenario-actions">
+                  <button id="save-scenario" class="ghost-button" type="button">Save</button>
+                  <button id="export-scenarios" class="ghost-button" type="button">Export Pack</button>
+                  <button id="import-scenarios" class="ghost-button" type="button">Import Pack</button>
+                  <input id="scenario-file" type="file" accept="application/json" hidden />
+                </div>
+              </div>
+              <div id="scenario-list" class="scenario-list"></div>
+            </div>
+
+            <div class="response-header">
+              <h3>Response</h3>
+              <div class="response-meta">
+                <span id="response-status">Idle</span>
+                <span id="response-time">0 ms</span>
+              </div>
+            </div>
+            <div id="response-visuals" class="response-visuals"></div>
+            <pre id="response-view">Select an endpoint and click "Run Endpoint".</pre>
+          </div>
+
+          <div class="panel compare-panel">
+            <div class="compare-head">
+              <div>
+                <div class="section-title">Request History</div>
+                <p class="panel-copy">Recent runs are stored locally so you can reload payloads or compare responses.</p>
+              </div>
+            </div>
+            <div class="history-compare-grid">
+              <div>
+                <div id="history-list" class="history-list"></div>
+              </div>
+              <div class="compare-side">
+                <div class="section-title">Compare Responses</div>
+                <div id="compare-summary" class="compare-summary">Run an endpoint, then compare it against a history item.</div>
+                <div class="compare-json-grid">
+                  <pre id="compare-left" class="compare-json">Current response will appear here.</pre>
+                  <pre id="compare-right" class="compare-json">Comparison response will appear here.</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel coverage-panel">
+            <div class="section-title">Method Coverage</div>
+            <div id="coverage-grid" class="coverage-grid"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
